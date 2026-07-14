@@ -1,0 +1,15 @@
+name: caribbean-tc-wind-hazard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - climada=6.1.0
+  - jupyterlab
+  - ipykernel
+  - numpy
+  - pyyaml
+  - rasterio
+  - matplotlib
+  - pandas
+  - geopandas
+  - pytest

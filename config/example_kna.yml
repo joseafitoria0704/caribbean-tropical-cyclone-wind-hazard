@@ -1,0 +1,45 @@
+project:
+  output_dir: outputs/hazard_maps_per_country
+
+tracks:
+  provider: usa
+  basin: NA
+  start_year: 1950
+  end_year: 2024
+  timestep_hours: 0.5
+  synthetic_tracks_per_historical: 50
+  random_seed: 42
+
+hazard:
+  wind_model: H08
+  intensity_threshold_ms: 17.5
+  max_memory_gb: 8
+  local_exceedance_method: interpolate
+  log_frequency: true
+  log_intensity: true
+  bin_decimals: null
+  return_periods:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 15
+    - 20
+    - 25
+    - 50
+    - 60
+    - 70
+    - 80
+    - 100
+    - 200
+    - 300
+    - 500
+    - 1000
+
+exposure:
+  financial_mode: income_group
+
+countries:
+  - iso3: KNA
+    name: Saint Kitts and Nevis
+    resolution_arcsec: 33.2

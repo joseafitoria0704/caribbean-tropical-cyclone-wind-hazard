@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary Office files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# CLIMADA local configuration and downloaded/cache data
+climada.conf
+.climada/
+data/raw/
+data/interim/
+data/cache/
+
+# Generated scientific outputs
+outputs/*
+!outputs/README.md
+*.tif
+*.tiff
+*.hdf5
+*.h5
+*.nc
+*.zarr/
+*.npz
+
+# Logs and run metadata generated during execution
+*.log
+run_metadata_*.json
