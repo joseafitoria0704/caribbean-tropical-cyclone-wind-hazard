@@ -1,66 +1,66 @@
-# Probabilistic Tropical Cyclone Wind Hazard in the Caribbean
+# Amenaza probabilística por viento de ciclones tropicales en el Caribe
 
-[Versión en español](README_es.md)
+[English version](README.md)
 
-A reproducible workflow to generate country-level tropical cyclone wind-hazard maps for the Caribbean and adjacent countries using **CLIMADA**, **IBTrACS**, synthetic tropical-cyclone tracks, and centroids derived from **LitPop**.
+Flujo de trabajo reproducible para generar mapas nacionales de amenaza por viento de ciclones tropicales en el Caribe y países adyacentes mediante **CLIMADA**, **IBTrACS**, trayectorias sintéticas y centroides derivados de **LitPop**.
 
-## Scope
+## Alcance
 
-This repository estimates **wind hazard**, expressed as maximum **1-minute sustained wind speed at 10 m above ground** in metres per second, for selected return periods. It does **not** calculate physical damage, economic losses, affected population, or total tropical-cyclone risk.
+El repositorio estima **amenaza por viento**, expresada como la velocidad máxima del **viento sostenido durante 1 minuto a 10 m sobre el terreno**, en metros por segundo, para períodos de retorno seleccionados. No calcula daños físicos, pérdidas económicas, población afectada ni el riesgo total por ciclones tropicales.
 
-The workflow:
+El flujo de trabajo:
 
-1. downloads historical North Atlantic tropical-cyclone tracks from IBTrACS;
-2. estimates missing track variables where supported by CLIMADA;
-3. interpolates tracks to a common time step;
-4. generates synthetic tracks by perturbing historical trajectories;
-5. creates country-level calculation centroids from LitPop locations;
-6. computes tropical-cyclone wind fields with CLIMADA;
-7. estimates local exceedance intensities for selected return periods; and
-8. exports one GeoTIFF per country and return period.
+1. descarga trayectorias históricas del Atlántico Norte desde IBTrACS;
+2. estima variables faltantes cuando CLIMADA lo permite;
+3. interpola las trayectorias a un paso temporal común;
+4. genera trayectorias sintéticas mediante perturbación de trayectorias históricas;
+5. crea centroides nacionales a partir de las ubicaciones de LitPop;
+6. calcula los campos de viento con CLIMADA;
+7. estima intensidades locales de excedencia para períodos de retorno seleccionados; y
+8. exporta un GeoTIFF por país y período de retorno.
 
-## Scientific configuration represented in the source material
+## Configuración científica representada en los archivos fuente
 
-- IBTrACS provider: `usa`
-- Basin: North Atlantic (`NA`)
-- Historical period: 1950–2024
-- Time step: 0.5 hours
-- Synthetic tracks per historical track: 50
-- Wind model: `H08` explicitly set in the repository configuration
-- Output CRS: EPSG:4326
-- Output units: m/s
-- Example country: Saint Kitts and Nevis (`KNA`)
-- Example spatial resolution: 33.2 arc-seconds
-- Configurable return periods: 1–1000 years
+- Proveedor IBTrACS: `usa`
+- Cuenca: Atlántico Norte (`NA`)
+- Período histórico: 1950–2024
+- Paso temporal: 0.5 horas
+- Trayectorias sintéticas por trayectoria histórica: 50
+- Modelo de viento: `H08`, definido explícitamente
+- Sistema de referencia de salida: EPSG:4326
+- Unidades: m/s
+- País de ejemplo: San Cristóbal y Nieves (`KNA`)
+- Resolución de ejemplo: 33.2 segundos de arco
+- Períodos de retorno configurables: 1–1000 años
 
-The original notebook reported 1,204 historical tracks and 61,404 historical-plus-synthetic tracks. Exact reproduction of that catalogue requires the same IBTrACS snapshot, CLIMADA version, parameters, and random state. See [Reproducibility](docs/reproducibility.md).
+El notebook original reportó 1,204 trayectorias históricas y 61,404 trayectorias históricas más sintéticas. Para reproducir exactamente ese catálogo se requiere la misma versión de IBTrACS, de CLIMADA, de los parámetros y del estado aleatorio. Véase [Reproducibilidad](docs/reproducibility.md).
 
-## Repository structure
+## Estructura del repositorio
 
 ```text
 .
-├── config/                     Run configurations
-├── data/                       Data-availability notes; raw data are not committed
-├── docs/                       Methodology, reproducibility, and publication guidance
-├── notebooks/                  Didactic notebook that calls the reusable source code
-├── outputs/                    Generated outputs are excluded from Git
-├── src/                        Reusable Python workflow
-├── tests/                      Lightweight validation tests
-├── CITATION.cff                Citation metadata
-├── environment.yml             Reproducible Conda/Mamba environment
-└── README.md
+├── config/                     Configuraciones de ejecución
+├── data/                       Notas sobre datos; no se versionan datos brutos
+├── docs/                       Metodología, reproducibilidad y publicación
+├── notebooks/                  Notebook didáctico
+├── outputs/                    Resultados generados, excluidos de Git
+├── src/                        Código Python reutilizable
+├── tests/                      Pruebas ligeras de validación
+├── CITATION.cff                Metadatos de citación
+├── environment.yml             Ambiente reproducible Conda/Mamba
+└── README_es.md
 ```
 
-## Installation
+## Instalación
 
-The recommended installation uses Miniforge/Mamba because CLIMADA has geospatial and scientific dependencies.
+Se recomienda Miniforge/Mamba porque CLIMADA utiliza dependencias científicas y geoespaciales.
 
 ```bash
 mamba env create -f environment.yml
 mamba activate caribbean-tc-wind-hazard
 ```
 
-Register the environment as a Jupyter kernel:
+Registrar el ambiente como kernel de Jupyter:
 
 ```bash
 python -m ipykernel install --user \
@@ -68,47 +68,47 @@ python -m ipykernel install --user \
   --display-name "Python (Caribbean TC Wind Hazard)"
 ```
 
-## Run the example
+## Ejecutar el ejemplo
 
-From the repository root:
+Desde la carpeta raíz:
 
 ```bash
 python src/tc_wind_hazard.py --config config/example_kna.yml
 ```
 
-Or open:
+También puede abrirse:
 
 ```text
 notebooks/01_generate_tc_wind_hazard.ipynb
 ```
 
-The first execution may download IBTrACS, LitPop, population, night-light, and geographic reference data used by CLIMADA. Runtime and storage requirements can be substantial because the catalogue contains tens of thousands of events.
+La primera ejecución puede descargar IBTrACS, LitPop y datos auxiliares de población, luces nocturnas y geometrías utilizados por CLIMADA. El tiempo de cálculo y el almacenamiento pueden ser considerables.
 
-## Run multiple countries
+## Ejecutar varios países
 
-Edit `config/caribbean_region.yml`, review every ISO3 code and resolution, and run:
+Revise `config/caribbean_region.yml`, confirme cada código ISO3 y resolución, y ejecute:
 
 ```bash
 python src/tc_wind_hazard.py --config config/caribbean_region.yml
 ```
 
-Countries are processed sequentially to reduce memory pressure.
+Los países se procesan secuencialmente para reducir la presión sobre la memoria.
 
-## Outputs
+## Resultados
 
-GeoTIFFs are written to:
+Los GeoTIFF se escriben en:
 
 ```text
-outputs/hazard_maps_per_country/<ISO3>/tc_wind_intensity_rp<RP>.tif
+outputs/hazard_maps_per_country/<ISO3>/tc_wind_intensity_rp<PR>.tif
 ```
 
-Each raster includes metadata tags for the country, return period, wind model, wind units, averaging period, and local exceedance method.
+Cada ráster incluye metadatos sobre país, período de retorno, modelo de viento, unidades, período de promediación y método de excedencia.
 
-Generated rasters, downloaded data, and large intermediate files are intentionally excluded from Git. See [Data availability](data/README.md).
+Los rásteres, datos descargados y archivos intermedios grandes se excluyen deliberadamente de Git. Véase [Disponibilidad de datos](data/README.md).
 
-## Important methodological choices
+## Decisiones metodológicas importantes
 
-The configuration makes choices that were implicit in the original notebook explicit:
+La configuración explicita decisiones que estaban implícitas en el notebook original:
 
 - `wind_model: H08`
 - `intensity_threshold_ms: 17.5`
@@ -117,41 +117,34 @@ The configuration makes choices that were implicit in the original notebook expl
 - `log_intensity: true`
 - `random_seed: 42`
 
-The seed `42` is a **new reproducibility setting for future runs**. It does not prove exact reproduction of the original unseeded run.
+La semilla `42` es una **nueva decisión para hacer reproducibles las ejecuciones futuras**. No demuestra la reproducción exacta de la corrida original, que no registró semilla.
 
-The default local exceedance method is `interpolate`, matching CLIMADA's default. Depending on the local event set, return periods outside the supported range can produce `NaN`. Changing this to `extrapolate`, `extrapolate_constant`, or `stepfunction` is a scientific decision and must be documented.
+El método de excedencia predeterminado es `interpolate`, que coincide con el valor por defecto de CLIMADA. Dependiendo del conjunto local de eventos, períodos de retorno fuera del rango soportado pueden producir `NaN`. Cambiar a `extrapolate`, `extrapolate_constant` o `stepfunction` es una decisión científica que debe justificarse y documentarse.
 
-## Limitations
+## Limitaciones
 
-Key limitations include:
+Entre las principales limitaciones se encuentran:
 
-- uncertainty in historical track and intensity observations;
-- uncertainty introduced by estimating missing IBTrACS variables;
-- synthetic tracks perturb trajectories but do not represent every source of cyclone uncertainty;
-- the parametric wind model simplifies cyclone structure and terrain effects;
-- LitPop locations are used as calculation centroids and may not align exactly with administrative boundaries;
-- results depend on data snapshots, software versions, random state, spatial resolution, and exceedance-method choices;
-- wind hazard is only one component of tropical-cyclone risk and excludes rainfall, river flooding, storm surge, exposure, and vulnerability.
+- incertidumbre en las observaciones históricas de trayectoria e intensidad;
+- incertidumbre por la estimación de variables faltantes de IBTrACS;
+- las trayectorias sintéticas no representan todas las fuentes de incertidumbre;
+- el modelo paramétrico simplifica la estructura del ciclón y los efectos del terreno;
+- las ubicaciones de LitPop usadas como centroides pueden no coincidir exactamente con límites administrativos;
+- los resultados dependen de las versiones de datos y software, semilla, resolución espacial y método de excedencia;
+- la amenaza por viento es solo un componente del riesgo y no incluye precipitación, inundación fluvial, marejada, exposición ni vulnerabilidad.
 
-See [Methodology](docs/methodology_es.md) and [Technical review before release](docs/technical_review_before_release_es.md).
+Véanse [Metodología](docs/methodology_es.md) y [Revisión técnica previa a la publicación](docs/technical_review_before_release_es.md).
 
-## Citation
+## Citación
 
-Use the repository citation available through GitHub's **Cite this repository** function, generated from [CITATION.cff](CITATION.cff). Update the repository URL, version, release date, ORCID, affiliation, and licence before the first public release.
+Utilice la opción **Cite this repository** de GitHub, generada a partir de [CITATION.cff](CITATION.cff). Antes de la primera versión pública deben completarse la URL, versión, fecha de publicación, ORCID, afiliación y licencia.
 
-## Licence and publication status
+## Licencia y estado de publicación
 
-**A licence has intentionally not been assigned.** Before making the repository public, confirm ownership and publication authorization for:
+**No se ha asignado deliberadamente una licencia.** Antes de hacer público el repositorio debe confirmarse la titularidad y autorización de publicación del código, informe, logotipos, figuras, mapas, resultados derivados y productos elaborados para un empleador o cliente.
 
-- the code;
-- the technical report;
-- institutional branding and logos;
-- figures and maps;
-- derived outputs; and
-- any employer or client work product.
+Revise [Decisión de licencia pendiente](LICENSE_DECISION_REQUIRED.md) y la [guía paso a paso](docs/github_publication_step_by_step_es.md).
 
-Review [Licence decision required](LICENSE_DECISION_REQUIRED.md) and the [publication checklist](docs/github_publication_step_by_step_es.md).
+## Reconocimientos
 
-## Acknowledgements
-
-This work uses CLIMADA and IBTrACS. Add institutional acknowledgements only after confirming the wording and authorization with the relevant organization or project.
+Este trabajo utiliza CLIMADA e IBTrACS. Agregue reconocimientos institucionales solo cuando el texto y la autorización hayan sido confirmados con la organización o el proyecto correspondiente.
