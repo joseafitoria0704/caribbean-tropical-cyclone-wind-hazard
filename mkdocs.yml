@@ -1,0 +1,67 @@
+site_name: Amenaza por viento de ciclones tropicales en el Caribe
+site_description: Documentación del flujo de trabajo CLIMADA para mapas probabilísticos de amenaza por viento de ciclones tropicales
+site_url: https://joseafitoria0704.github.io/caribbean-tropical-cyclone-wind-hazard/
+repo_url: https://github.com/joseafitoria0704/caribbean-tropical-cyclone-wind-hazard
+repo_name: caribbean-tropical-cyclone-wind-hazard
+copyright: Copyright &copy; 2026 Banco Interamericano de Desarrollo (BID). Documentación bajo licencia CC-BY 4.0.
+docs_dir: docs
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - es
+        - en
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: es
+          default: true
+          name: Español
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: Probabilistic Tropical Cyclone Wind Hazard in the Caribbean
+          nav_translations:
+            Inicio: Home
+            Metodología: Methodology
+            Reproducibilidad: Reproducibility
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Inicio: index.md
+  - Metodología: methodology.md
+  - Reproducibilidad: reproducibility.md

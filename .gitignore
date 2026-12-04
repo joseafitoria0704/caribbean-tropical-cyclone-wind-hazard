@@ -32,8 +32,7 @@ data/interim/
 data/cache/
 
 # Generated scientific outputs
-outputs/*
-!outputs/README.md
+outputs/
 *.tif
 *.tiff
 *.hdf5
@@ -45,3 +44,7 @@ outputs/*
 # Logs and run metadata generated during execution
 *.log
 run_metadata_*.json
+
+# Documentation site build (MkDocs)
+site/
+.cache/
