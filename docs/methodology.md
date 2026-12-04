@@ -21,22 +21,17 @@ Para una reproducción científica debe registrarse:
 
 Las trayectorias se interpolan a intervalos de 0.5 horas. Posteriormente se generan 50 trayectorias sintéticas por trayectoria histórica mediante `calc_perturbed_trajectories`.
 
-El notebook fuente produjo:
-
-- 1,204 trayectorias históricas;
-- 61,404 trayectorias históricas más sintéticas.
-
-La generación sintética es estocástica. El repositorio define una semilla para corridas futuras, pero esa semilla no estaba documentada en la corrida original.
+La generación sintética es estocástica. La configuración define una semilla (`random_seed`) que el código aplica a NumPy antes de generar las trayectorias. El número de trayectorias históricas y totales de cada corrida queda registrado en `run_metadata_<fecha>.json`.
 
 ## 4. Centroides
 
 Se genera una exposición LitPop por país y se utilizan sus ubicaciones como centroides de cálculo. En este proyecto, los valores monetarios de LitPop no se usan para calcular pérdidas: LitPop define la distribución espacial de puntos donde se estima el viento.
 
-La resolución es configurable por país. Las categorías documentadas en el informe fuente fueron aproximadamente 1, 2 y 3 km.
+La resolución es configurable por país. La configuración regional usa 33,2, 60 y 90 segundos de arco (aproximadamente 1, 2 y 3 km).
 
 ## 5. Modelo de viento
 
-El repositorio fija explícitamente `wind_model: H08`, que es el valor predeterminado de la versión documentada de CLIMADA. H08 utiliza el perfil de Holland con la estimación del parámetro B de Holland (2008).
+El repositorio fija explícitamente `wind_model: H08`, que es el valor predeterminado de CLIMADA. H08 utiliza el perfil de Holland con la estimación del parámetro B de Holland (2008).
 
 CLIMADA calcula, para cada evento y centroide, la velocidad máxima del viento sostenido durante 1 minuto a 10 m. El umbral predeterminado de intensidad es 17.5 m/s; valores inferiores se almacenan como cero en el objeto de amenaza.
 

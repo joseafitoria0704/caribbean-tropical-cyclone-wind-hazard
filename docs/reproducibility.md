@@ -1,6 +1,6 @@
 # Reproducibility
 
-## What can be reproduced from this repository
+## What the repository preserves
 
 The repository preserves:
 
@@ -10,20 +10,18 @@ The repository preserves:
 - country and resolution configuration;
 - return periods and local exceedance settings;
 - output naming and raster metadata; and
-- a future-run random seed.
+- a NumPy random seed applied before synthetic tracks are generated.
 
-## What is not sufficient for exact replication of the original run
+## What exact replication also depends on
 
-The source notebook did not record every element needed to recreate the original numerical output exactly. In particular:
+Exact numerical replication of a run also depends on elements that the repository does not store:
 
-1. The synthetic-track random seed was not documented.
-2. The notebook output reported an IBTrACS cache snapshot dated 2024-12-09, but that file is not included.
-3. The exact CLIMADA and dependency versions used during the original run were not embedded in the notebook.
-4. Auxiliary LitPop, population, night-light, and geographic datasets may be updated independently.
-5. The original notebook suppressed warnings, including a warning that the cached IBTrACS file was older than 180 days.
-6. The original output included absolute local Windows paths, which have been removed from the public notebook.
+1. the IBTrACS snapshot used during the run;
+2. the LitPop, population, night-light, and geographic auxiliary datasets, which may be updated independently;
+3. the exact versions of CLIMADA and its dependencies; and
+4. the random state used to generate the synthetic tracks.
 
-Therefore, the repository is a reproducible implementation for **new controlled runs**, but it should not claim bit-for-bit reproduction of the earlier results unless the original data snapshot and environment are recovered.
+Each run writes `run_metadata_<date>.json`, which records the configuration file and its SHA-256 checksum, the Python and package versions, the number of historical and total tracks, and the status of each country.
 
 ## Minimum reproducibility record for each official run
 
@@ -41,10 +39,16 @@ Archive together:
 - output checksums; and
 - a short quality-control report.
 
-## Recommended release process
+## Quality control after execution
 
-1. Create a Git tag such as `v0.1.0`.
-2. Create a GitHub release linked to that tag.
-3. Archive large data and rasters in an appropriate data repository rather than Git.
-4. Add permanent identifiers to the GitHub release and `CITATION.cff`.
-5. Record any differences between the released run and the technical report.
+Review:
+
+- the generated `run_metadata_*.json`;
+- warnings and discarded events;
+- raster NoData percentages;
+- minimum and maximum wind speed;
+- spatial continuity and boundary artefacts;
+- consistency with known historical events;
+- sensitivity to spatial resolution and return-period method.
+
+Large data and rasters should be archived in an appropriate data repository rather than in Git.
