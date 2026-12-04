@@ -70,7 +70,7 @@ Antes de publicar resultados deben verificarse:
 6. continuidad espacial y artefactos de borde;
 7. consistencia con eventos históricos conocidos;
 8. sensibilidad a resolución, modelo de viento y método de excedencia;
-9. consistencia entre informe, código, configuración y metadatos de ejecución.
+9. consistencia entre código, configuración y metadatos de ejecución.
 
 ## 9. Alcance y limitaciones
 
